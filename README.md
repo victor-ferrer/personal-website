@@ -2,10 +2,12 @@
 
 This is the code for my online CV. Accesible [here](https://www.victorferrerposa.com/).
 
-Front end is just the default auto-generated HTML.
+Front end is a single hand-written HTML page and stylesheet, with no build step.
+
+`victor-ferrer-posa-cv.pdf` is the page printed to A4. After changing the content, open the page in Chrome, print to PDF with background graphics on, and replace the file.
 
 # Stack
 
 - Deployed in AWS
 - IaC with Terraform 1.10
-- HTML created with [HTML5UP](https://html5up.net/)
+- Plain HTML and CSS

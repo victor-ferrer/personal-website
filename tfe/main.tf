@@ -99,15 +99,21 @@ resource "aws_s3_object" "cv_files" {
   bucket   = aws_s3_bucket.cv_bucket.id
   key      = each.value
   source   = "${path.module}/../site_files/${each.value}"
+  # Re-upload a file when its content changes, not only when it is added.
+  source_hash = filemd5("${path.module}/../site_files/${each.value}")
   content_type = lookup({
     ".html" = "text/html",
     ".css"  = "text/css",
     ".js"   = "application/javascript",
     ".png"  = "image/png",
-    ".jpg"  = "image/jpeg"
+    ".jpg"  = "image/jpeg",
+    ".jpeg" = "image/jpeg",
+    ".woff2" = "font/woff2",
+    ".pdf"  = "application/pdf",
+    ".txt"  = "text/plain"
     },
-    ".${split(".", each.value)[1]}",
-  "application/octect-stream")
+    lower(try(regex("\\.[^.]+$", each.value), "")),
+  "application/octet-stream")
 }
 
 output "s3_website_url" {
